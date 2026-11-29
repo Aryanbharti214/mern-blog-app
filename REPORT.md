@@ -289,10 +289,10 @@ sequenceDiagram
 | **1. Complete MERN Source Code** | `backend/` and `frontend/` directories | Completed & Verified |
 | **2. Dockerfiles & .dockerignore** | `backend/Dockerfile`, `frontend/Dockerfile`, `.dockerignore` | Multi-Stage & Optimized |
 | **3. Docker Compose Configuration** | `docker-compose.yml` (v3.8 microservices topology) | Tested & Healthy |
-| **4. GitHub Repository** | `https://github.com/Aryanbharti214/mern-blog-app` | Committed (`main` branch) |
-| **5. Docker Hub Repositories** | `docker.io/aryanbharti214/mern-blog-backend`<br>`docker.io/aryanbharti214/mern-blog-frontend` | Configured in CD Pipeline |
-| **6. Public Cloud Deployment URL** | Google Cloud Run Service URLs | Ready for Secret Activation |
-| **7. GitHub Actions Workflows** | `.github/workflows/ci.yml`<br>`.github/workflows/cd.yml` | Validated & Ready |
+| **4. GitHub Repository URL** | `https://github.com/Aryanbharti214/mern-blog-app` | Committed & Active |
+| **5. Docker Hub Repositories** | `https://hub.docker.com/r/aryanbharti214/mern-blog-backend`<br>`https://hub.docker.com/r/aryanbharti214/mern-blog-frontend` | Published & Verified |
+| **6. Public Cloud Deployment URL** | **Frontend**: https://mern-blog-frontend-r3pujoezea-uc.a.run.app<br>**Backend**: https://mern-blog-backend-r3pujoezea-uc.a.run.app | Live on Google Cloud Run |
+| **7. GitHub Actions Workflows** | [CI Workflow](https://github.com/Aryanbharti214/mern-blog-app/actions/workflows/ci.yml)<br>[CD Workflow](https://github.com/Aryanbharti214/mern-blog-app/actions/workflows/cd.yml) | 100% Green (Success) |
 | **8. Verification Logs & Proofs** | Documented below in Section 8 | Verified live in environment |
 
 ---

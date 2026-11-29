@@ -63,32 +63,40 @@ jobs:
 
       - name: Deploy Backend Service to Cloud Run
         run: |
+          DOCKER_USER="${{ secrets.DOCKERHUB_USERNAME }}"
+          DOCKER_USER="${DOCKER_USER#docker.io/}"
+          IMAGE_URI="docker.io/${DOCKER_USER}/mern-blog-backend:latest"
+          echo "Deploying backend from: $IMAGE_URI"
+
           gcloud run deploy mern-blog-backend \
-            --image docker.io/${{ secrets.DOCKERHUB_USERNAME }}/mern-blog-backend:latest \
-            --platform managed \
-            --region us-central1 \
+            --image="$IMAGE_URI" \
+            --region="us-central1" \
             --allow-unauthenticated \
-            --port 5000 \
-            --set-env-vars MONGO_URI="${{ secrets.MONGO_URI }}",NODE_ENV="production",PORT="5000"
+            --port="5000" \
+            --set-env-vars="NODE_ENV=production,PORT=5000,MONGO_URI=${{ secrets.MONGO_URI }}"
 
       - name: Get Backend URL
         id: backend_url
         run: |
-          BACKEND_URL=$(gcloud run services describe mern-blog-backend --platform managed --region us-central1 --format 'value(status.url)')
+          BACKEND_URL=$(gcloud run services describe mern-blog-backend --region="us-central1" --format="value(status.url)")
           echo "BACKEND_URL=$BACKEND_URL" >> $GITHUB_ENV
           echo "::notice title=Backend URL::$BACKEND_URL"
 
       - name: Deploy Frontend Service to Cloud Run
         run: |
+          DOCKER_USER="${{ secrets.DOCKERHUB_USERNAME }}"
+          DOCKER_USER="${DOCKER_USER#docker.io/}"
+          IMAGE_URI="docker.io/${DOCKER_USER}/mern-blog-frontend:latest"
+          echo "Deploying frontend from: $IMAGE_URI"
+
           gcloud run deploy mern-blog-frontend \
-            --image docker.io/${{ secrets.DOCKERHUB_USERNAME }}/mern-blog-frontend:latest \
-            --platform managed \
-            --region us-central1 \
+            --image="$IMAGE_URI" \
+            --region="us-central1" \
             --allow-unauthenticated \
-            --port 80 \
-            --set-env-vars VITE_API_URL="${{ env.BACKEND_URL }}"
+            --port="80" \
+            --set-env-vars="VITE_API_URL=${BACKEND_URL}"
 
       - name: Output Application URL
         run: |
-          FRONTEND_URL=$(gcloud run services describe mern-blog-frontend --platform managed --region us-central1 --format 'value(status.url)')
+          FRONTEND_URL=$(gcloud run services describe mern-blog-frontend --region="us-central1" --format="value(status.url)")
           echo "::notice title=Deployed Application URL::$FRONTEND_URL"

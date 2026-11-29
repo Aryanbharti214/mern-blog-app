@@ -73,7 +73,7 @@ jobs:
             --region="us-central1" \
             --allow-unauthenticated \
             --port="5000" \
-            --set-env-vars="NODE_ENV=production,PORT=5000,MONGO_URI=${{ secrets.MONGO_URI }}"
+            --set-env-vars="NODE_ENV=production,MONGO_URI=${{ secrets.MONGO_URI }}"
 
       - name: Get Backend URL
         id: backend_url

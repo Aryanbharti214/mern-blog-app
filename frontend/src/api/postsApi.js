@@ -1,6 +1,11 @@
-const BASE_URL = import.meta.env.VITE_API_URL 
-  ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api/posts`
-  : '/api/posts';
+const getBaseUrl = () => {
+  const runtimeUrl = typeof window !== 'undefined' && window.ENV && window.ENV.VITE_API_URL;
+  const buildUrl = import.meta.env.VITE_API_URL;
+  const target = (runtimeUrl || buildUrl || '').replace(/\/$/, '');
+  return target ? `${target}/api/posts` : 'http://localhost:5001/api/posts';
+};
+
+const BASE_URL = getBaseUrl();
 
 // Fetch all posts with filters
 export const fetchPosts = async ({ category = '', search = '', page = 1 }) => {
